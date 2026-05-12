@@ -1,0 +1,31 @@
+{
+    "dataset": "gsm8k",
+    "train_data_path": "data/gsm8k/gsm8k.json",
+    "test_data_path": "data/gsm8k/gsm8k.json",
+    "train_samples": 100,
+    "test_samples": null,
+    "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "precision": "bfloat16",
+    "max_tokens": null,
+    "sigma_values": "0.0001,0.0005,0.001,0.002,0.005,0.01",
+    "population_size": 0,
+    "top_k_ratios": "0.01,0.05,0.1",
+    "num_engines": 4,
+    "tp": 1,
+    "cuda_devices": "0,1,2,3",
+    "global_seed": 42,
+    "experiment_dir": "results/base_only",
+    "resume_dir": null,
+    "sigma_list": [
+        0.0001,
+        0.0005,
+        0.001,
+        0.002,
+        0.005,
+        0.01
+    ],
+    "top_k_list": [
+        1
+    ],
+    "max_top_k": 1
+}

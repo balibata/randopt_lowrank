@@ -1,0 +1,4 @@
+density_at_+0pct,density_at_+5pct,density_at_+10pct,run_id,model,task,strategy_type,module_group,sigma_input,base_acc
+0.74,0.02,0.0,03cffa44d9621649,Qwen/Qwen2.5-1.5B-Instruct,gsm8k,lora,ATTN_QV,0.005,0.72
+0.56,0.06,0.0,57abce190ae41dff,Qwen/Qwen2.5-1.5B-Instruct,gsm8k,full,_GLOBAL_,0.005,0.72
+0.76,0.0,0.0,838c7af6f992cfcf,Qwen/Qwen2.5-1.5B-Instruct,gsm8k,lora,ATTN_QV,0.005,0.72

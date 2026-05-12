@@ -1,0 +1,1154 @@
+[muyang.li@c1103a-s5 muyang.li]$ cd workspace/randopt_lowrank/
+[muyang.li@c1103a-s5 randopt_lowrank]$ conda activate RandOpt
+(RandOpt) [muyang.li@c1103a-s5 randopt_lowrank]$ tmux set -g mouse on
+(RandOpt) [muyang.li@c1103a-s5 randopt_lowrank]$ export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH
+(RandOpt) [muyang.li@c1103a-s5 randopt_lowrank]$ bash scripts/run_grid.sh experiments/configs/grp_existence_pilot.yaml
+2026-05-04 22:58:12,177 [INFO] experiment_id = grp_existence_pilot
+2026-05-04 22:58:12,178 [INFO] grid expanded to 3 runs
+2026-05-04 22:58:12,179 [INFO] resume: 0 runs have prior records
+2026-05-04 22:58:12,180 [INFO]
+[1/3] run_id=57abce190ae41dff
+/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of
+Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+INFO 05-04 22:58:25 [__init__.py:216] Automatically detected platform cuda.
+2026-05-04 22:58:27,572 [INFO] === run 57abce190ae41dff ===
+2026-05-04 22:58:27,572 [INFO]   model=Qwen/Qwen2.5-1.5B-Instruct  task=gsm8k  strategy={'type': 'full', 'payload': {}}
+2026-05-04 22:58:27,573 [INFO]   sigma_input=0.005  mode=match_relative_frobenius  module_group=_GLOBAL_
+2026-05-04 22:58:27,886 [INFO]   train=100  test=100
+2026-05-04 22:58:32,816 INFO worker.py:2003 -- Started a local Ray instance. View the dashboard at 127.0.0.1:8265
+/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/worker.py:2051: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator
+visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+Cluster resources: 4 GPUs available, 4 GPUs required
+Creating 4 placement groups (TP=1)...
+Placement groups ready in 0.3s
+Launching batch 1/1 (engines 0-3)...
+(pid=1765949) /blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be rem
+oved in v5 of Transformers. Use `HF_HOME` instead.
+(pid=1765949)   warnings.warn(
+(pid=1765949) INFO 05-04 22:58:44 [__init__.py:216] Automatically detected platform cuda.
+(RandOptNcclLLM pid=1765949) INFO 05-04 22:58:49 [utils.py:233] non-default args: {'dtype': 'bfloat16', 'distributed_executor_backend': 'ray', 'enable_prefix_caching': False, 'gpu_memory_
+utilization': 0.75, 'disable_log_stats': True, 'enforce_eager': True, 'worker_extension_cls': 'utils.worker_extn.WorkerExtension', 'model': 'Qwen/Qwen2.5-1.5B-Instruct'}
+(RandOptNcclLLM pid=1765949) WARNING 05-04 22:58:49 [model.py:371] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random sta
+te of the Python process that launched vLLM.
+(RandOptNcclLLM pid=1765949) `torch_dtype` is deprecated! Use `dtype` instead!
+(pid=1765967) /blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be rem
+oved in v5 of Transformers. Use `HF_HOME` instead. [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.r
+ay.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)
+(pid=1765967)   warnings.warn( [repeated 3x across cluster]
+(RandOptNcclLLM pid=1765949) INFO 05-04 22:58:49 [model.py:547] Resolved architecture: Qwen2ForCausalLM
+(RandOptNcclLLM pid=1765949) INFO 05-04 22:58:49 [model.py:1510] Using max model len 32768
+(RandOptNcclLLM pid=1765949) INFO 05-04 22:58:50 [arg_utils.py:1215] Using ray runtime env: {}
+(RandOptNcclLLM pid=1765949) INFO 05-04 22:58:50 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(RandOptNcclLLM pid=1765949) INFO 05-04 22:58:50 [__init__.py:381] Cudagraph is disabled under eager mode
+(pid=1765967) INFO 05-04 22:58:44 [__init__.py:216] Automatically detected platform cuda. [repeated 3x across cluster]
+(RandOptNcclLLM pid=1765949) INFO 05-04 22:58:51 [core.py:77] Initializing a V1 LLM engine (v0.11.0) with config: model='Qwen/Qwen2.5-1.5B-Instruct', speculative_config=None, tokenizer='Q
+wen/Qwen2.5-1.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, downl
+oad_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dt
+ype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False,
+reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=Qw
+en/Qwen2.5-1.5B-Instruct, enable_prefix_caching=False, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","cu
+stom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cud
+agraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_cap
+ture_size":0,"local_cache_dir":null}
+(RandOptNcclLLM pid=1765949) INFO 05-04 22:58:51 [ray_utils.py:295] Ray is already initialized. Skipping Ray initialization.
+(RandOptNcclLLM pid=1765949) INFO 05-04 22:58:51 [ray_utils.py:324] Using the existing placement group
+(RandOptNcclLLM pid=1765949) INFO 05-04 22:58:51 [ray_distributed_executor.py:171] use_ray_spmd_worker: True
+(RandOptNcclLLM pid=1765967) INFO 05-04 22:58:49 [utils.py:233] non-default args: {'dtype': 'bfloat16', 'distributed_executor_backend': 'ray', 'enable_prefix_caching': False, 'gpu_memory_
+utilization': 0.75, 'disable_log_stats': True, 'enforce_eager': True, 'worker_extension_cls': 'utils.worker_extn.WorkerExtension', 'model': 'Qwen/Qwen2.5-1.5B-Instruct'} [repeated 3x acro
+ss cluster]
+(RandOptNcclLLM pid=1765967) WARNING 05-04 22:58:49 [model.py:371] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random sta
+te of the Python process that launched vLLM. [repeated 3x across cluster]
+(RandOptNcclLLM pid=1765967) INFO 05-04 22:58:49 [model.py:547] Resolved architecture: Qwen2ForCausalLM [repeated 3x across cluster]
+(RandOptNcclLLM pid=1765967) INFO 05-04 22:58:49 [model.py:1510] Using max model len 32768 [repeated 3x across cluster]
+(RandOptNcclLLM pid=1765967) INFO 05-04 22:58:50 [arg_utils.py:1215] Using ray runtime env: {} [repeated 3x across cluster]
+(RandOptNcclLLM pid=1765967) INFO 05-04 22:58:50 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384. [repeated 3x across cluster]
+(RandOptNcclLLM pid=1765967) INFO 05-04 22:58:50 [__init__.py:381] Cudagraph is disabled under eager mode [repeated 3x across cluster]
+(pid=1765948) INFO 05-04 22:58:55 [__init__.py:216] Automatically detected platform cuda.
+(pid=1765962) INFO 05-04 22:58:55 [__init__.py:216] Automatically detected platform cuda.
+(RandOptNcclLLM pid=1765949) INFO 05-04 22:58:58 [ray_env.py:63] RAY_NON_CARRY_OVER_ENV_VARS from config: set()
+(RandOptNcclLLM pid=1765949) INFO 05-04 22:58:58 [ray_env.py:65] Copying the following environment variables to workers: ['VLLM_NO_USAGE_STATS', 'VLLM_ENABLE_V1_MULTIPROCESSING', 'LD_LIBR
+ARY_PATH', 'HF_TOKEN', 'VLLM_USE_RAY_SPMD_WORKER', 'VLLM_USE_RAY_COMPILED_DAG', 'VLLM_USE_V1']
+(RandOptNcclLLM pid=1765949) INFO 05-04 22:58:58 [ray_env.py:68] If certain env vars should NOT be copied, add them to /home/muyang.li/.config/vllm/ray_non_carry_over_env_vars.json file
+(RandOptNcclLLM pid=1765967) INFO 05-04 22:58:51 [core.py:77] Initializing a V1 LLM engine (v0.11.0) with config: model='Qwen/Qwen2.5-1.5B-Instruct', speculative_config=None, tokenizer='Q
+wen/Qwen2.5-1.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, downl
+oad_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dt
+ype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False,
+reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=Qw
+en/Qwen2.5-1.5B-Instruct, enable_prefix_caching=False, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","cu
+stom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cud
+agraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_cap
+ture_size":0,"local_cache_dir":null} [repeated 3x across cluster]
+(RandOptNcclLLM pid=1765967) INFO 05-04 22:58:51 [ray_utils.py:295] Ray is already initialized. Skipping Ray initialization. [repeated 3x across cluster]
+(RandOptNcclLLM pid=1765967) INFO 05-04 22:58:51 [ray_utils.py:324] Using the existing placement group [repeated 3x across cluster]
+(RandOptNcclLLM pid=1765967) INFO 05-04 22:58:51 [ray_distributed_executor.py:171] use_ray_spmd_worker: True [repeated 3x across cluster]
+(RandOptNcclLLM pid=1765961) INFO 05-04 22:58:58 [ray_env.py:65] Copying the following environment variables to workers: ['VLLM_USE_RAY_SPMD_WORKER', 'VLLM_USE_RAY_COMPILED_DAG', 'VLLM_EN
+ABLE_V1_MULTIPROCESSING', 'LD_LIBRARY_PATH', 'HF_TOKEN', 'VLLM_USE_V1', 'VLLM_NO_USAGE_STATS']
+(RandOptNcclLLM pid=1765960) INFO 05-04 22:58:58 [ray_env.py:65] Copying the following environment variables to workers: ['LD_LIBRARY_PATH', 'VLLM_ENABLE_V1_MULTIPROCESSING', 'VLLM_NO_USA
+GE_STATS', 'VLLM_USE_RAY_COMPILED_DAG', 'VLLM_USE_RAY_SPMD_WORKER', 'VLLM_USE_V1', 'HF_TOKEN']
+(RandOptNcclLLM pid=1765967) INFO 05-04 22:58:58 [ray_env.py:65] Copying the following environment variables to workers: ['VLLM_USE_V1', 'VLLM_USE_RAY_SPMD_WORKER', 'HF_TOKEN', 'VLLM_NO_U
+SAGE_STATS', 'LD_LIBRARY_PATH', 'VLLM_USE_RAY_COMPILED_DAG', 'VLLM_ENABLE_V1_MULTIPROCESSING']
+(RayWorkerWrapper pid=1765948) INFO 05-04 22:59:10 [worker_base.py:243] Injected <class 'utils.worker_extn.WorkerExtension'> into <class 'vllm.v1.worker.gpu_worker.Worker'> for extended c
+ollective_rpc calls ['_set_seed', '_should_perturb', 'apply_averaged_perturbations', 'apply_perturbation', 'broadcast_all_weights', 'cleanup_gpu_memory', 'clear_base_weights', 'dump_noise
+_for_seed', 'generate_with_logits_callback', 'get_logits_for_prompt', 'get_worker_ip', 'init_inter_engine_group', 'perturb_self_weights', 'print_model_weights_stats', 'reset_to_base_weigh
+ts', 'restore_self_weights', 'save_self_weights_to_disk', 'store_base_weights', 'update_weights_from_seeds']
+(pid=1765953) INFO 05-04 22:58:55 [__init__.py:216] Automatically detected platform cuda. [repeated 2x across cluster]
+(RandOptNcclLLM pid=1765967) INFO 05-04 22:58:58 [ray_env.py:63] RAY_NON_CARRY_OVER_ENV_VARS from config: set() [repeated 3x across cluster]
+(RandOptNcclLLM pid=1765967) INFO 05-04 22:58:58 [ray_env.py:68] If certain env vars should NOT be copied, add them to /home/muyang.li/.config/vllm/ray_non_carry_over_env_vars.json file [
+repeated 3x across cluster]
+(RayWorkerWrapper pid=1765948) [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+(RayWorkerWrapper pid=1765948) INFO 05-04 22:59:11 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+(RayWorkerWrapper pid=1765948) INFO 05-04 22:59:11 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+(RayWorkerWrapper pid=1765948) INFO 05-04 22:59:11 [gpu_model_runner.py:2602] Starting to load model Qwen/Qwen2.5-1.5B-Instruct...
+(RayWorkerWrapper pid=1765948) INFO 05-04 22:59:12 [gpu_model_runner.py:2634] Loading model from scratch...
+(RayWorkerWrapper pid=1765948) INFO 05-04 22:59:12 [cuda.py:344] Using FlashInfer backend with HND KV cache layout on V1 engine by default for Blackwell (SM 10.0) GPUs.
+(RayWorkerWrapper pid=1765948) INFO 05-04 22:59:12 [weight_utils.py:392] Using model weights format ['*.safetensors']
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+(RandOptNcclLLM pid=1765967) `torch_dtype` is deprecated! Use `dtype` instead! [repeated 3x across cluster]
+(pid=1765953) /blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be rem
+oved in v5 of Transformers. Use `HF_HOME` instead. [repeated 4x across cluster]
+(pid=1765953)   warnings.warn( [repeated 4x across cluster]
+(RayWorkerWrapper pid=1765953) INFO 05-04 22:59:17 [weight_utils.py:413] Time spent downloading weights for Qwen/Qwen2.5-1.5B-Instruct: 5.108453 seconds
+(RayWorkerWrapper pid=1765953) INFO 05-04 22:59:17 [weight_utils.py:450] No model.safetensors.index.json found in remote.
+(RayWorkerWrapper pid=1765953) INFO 05-04 22:59:10 [worker_base.py:243] Injected <class 'utils.worker_extn.WorkerExtension'> into <class 'vllm.v1.worker.gpu_worker.Worker'> for extended c
+ollective_rpc calls ['_set_seed', '_should_perturb', 'apply_averaged_perturbations', 'apply_perturbation', 'broadcast_all_weights', 'cleanup_gpu_memory', 'clear_base_weights', 'dump_noise
+_for_seed', 'generate_with_logits_callback', 'get_logits_for_prompt', 'get_worker_ip', 'init_inter_engine_group', 'perturb_self_weights', 'print_model_weights_stats', 'reset_to_base_weigh
+ts', 'restore_self_weights', 'save_self_weights_to_disk', 'store_base_weights', 'update_weights_from_seeds'] [repeated 3x across cluster]
+(RayWorkerWrapper pid=1765953) [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0 [repeated 23x across cluster]
+(RayWorkerWrapper pid=1765953) INFO 05-04 22:59:11 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0 [repeated 3x across cluster]
+(RayWorkerWrapper pid=1765953) INFO 05-04 22:59:11 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling. [repeated 3x across cluster]
+(RayWorkerWrapper pid=1765953) INFO 05-04 22:59:11 [gpu_model_runner.py:2602] Starting to load model Qwen/Qwen2.5-1.5B-Instruct... [repeated 3x across cluster]
+(RayWorkerWrapper pid=1765953) INFO 05-04 22:59:12 [gpu_model_runner.py:2634] Loading model from scratch... [repeated 3x across cluster]
+(RayWorkerWrapper pid=1765953) INFO 05-04 22:59:12 [cuda.py:344] Using FlashInfer backend with HND KV cache layout on V1 engine by default for Blackwell (SM 10.0) GPUs. [repeated 3x acros
+s cluster]
+(RayWorkerWrapper pid=1765962) INFO 05-04 22:59:13 [weight_utils.py:392] Using model weights format ['*.safetensors'] [repeated 3x across cluster]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.40s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.40s/it]
+(RayWorkerWrapper pid=1765953)
+(RayWorkerWrapper pid=1765953) INFO 05-04 22:59:19 [default_loader.py:267] Loading weights took 1.44 seconds
+(RayWorkerWrapper pid=1765948)
+(RayWorkerWrapper pid=1765954)
+(RayWorkerWrapper pid=1765962)
+(RayWorkerWrapper pid=1765953) INFO 05-04 22:59:19 [gpu_model_runner.py:2653] Model loading took 2.8871 GiB and 7.178298 seconds
+2026-05-04 22:59:20,653 [ERROR] run 57abce190ae41dff FAILED: The actor died because of an error raised in its creation task, ray::RandOptNcclLLM.__init__() (pid=1765960, ip=10.13.171.181,
+ actor_id=9328c62c1a8e1c4216406bfd01000000, repr=<engine.engine.RandOptNcclLLM object at 0x14730d52ff40>)
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 16, in __init__
+    super().__init__(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/entrypoints/llm.py", line 297, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 177, in from_engine_args
+    return cls(vllm_config=vllm_config,
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 114, in __init__
+    self.engine_core = EngineCoreClient.make_client(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 82, in make_client
+    return InprocClient(vllm_config, executor_class, log_stats)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 245, in __init__
+    self.engine_core = EngineCore(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 92, in __init__
+    self._initialize_kv_caches(vllm_config)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 190, in _initialize_kv_caches
+    self.model_executor.determine_available_memory())
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/executor/abstract.py", line 85, in determine_available_memory
+    return self.collective_rpc("determine_available_memory")
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/executor/executor_base.py", line 312, in collective_rpc
+    return self._run_workers(method, *args, **(kwargs or {}))
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/executor/ray_distributed_executor.py", line 505, in _run_workers
+    ray_worker_outputs = ray.get(ray_worker_outputs)
+ray.exceptions.RayTaskError(RuntimeError): ray::RayWorkerWrapper.execute_method() (pid=1765962, ip=10.13.171.181, actor_id=60661e499fe08dfc748c2d7401000000, repr=<vllm.executor.ray_utils.
+RayWorkerWrapper object at 0x14d0233d8610>)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 276, in execute_method
+    raise e
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 267, in execute_method
+    return run_method(self, method, args, kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/utils/__init__.py", line 3122, in run_method
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 263, in determine_available_memory
+    self.model_runner.profile_run()
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3397, in profile_run
+    output = self._dummy_sampler_run(last_hidden_states)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3227, in _dummy_sampler_run
+    raise e
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3217, in _dummy_sampler_run
+    sampler_output = self.sampler(logits=logits,
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 100, in forward
+    sampled, processed_logprobs = self.sample(logits, sampling_metadata)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 180, in sample
+    random_sampled, processed_logprobs = self.topk_topp_sampler(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 122, in forward_cuda
+    return flashinfer_sample(logits.contiguous(), k, p, generators), None
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 289, in flashinfer_sample
+    next_token_ids = flashinfer.sampling.top_k_top_p_sampling_from_logits(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1317, in top_k_top_p_sampling_from_logits
+    masked_logits = top_k_mask_logits(logits, top_k)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1697, in top_k_mask_logits
+    return get_sampling_module().top_k_mask_logits(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 54, in get_sampling_module
+    module = gen_sampling_module().build_and_load()
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/core.py", line 318, in build_and_load
+    self.build(verbose, need_lock=False)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/core.py", line 303, in build
+    self.write_ninja()
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/core.py", line 274, in write_ninja
+    content = generate_ninja_build_for_op(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/cpp_ext.py", line 216, in generate_ninja_build_for_op
+    cuda_home = get_cuda_path()
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/cpp_ext.py", line 61, in get_cuda_path
+    raise RuntimeError(
+RuntimeError: Could not find nvcc and default cuda_home='/usr/local/cuda' doesn't exist
+Traceback (most recent call last):
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/experiments/runner.py", line 438, in main
+    _run_one(run, grid, writer, already, log)
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/experiments/runner.py", line 120, in _run_one
+    engines, pgs = launch_engines(
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 122, in launch_engines
+    ray.get([e.collective_rpc.remote("store_base_weights", args=()) for e in batch_engines])
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 22, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/client_mode_hook.py", line 104, in wrapper
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/worker.py", line 2961, in get
+    values, debugger_breakpoint = worker.get_objects(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/worker.py", line 1028, in get_objects
+    raise value
+ray.exceptions.ActorDiedError: The actor died because of an error raised in its creation task, ray::RandOptNcclLLM.__init__() (pid=1765960, ip=10.13.171.181, actor_id=9328c62c1a8e1c421640
+6bfd01000000, repr=<engine.engine.RandOptNcclLLM object at 0x14730d52ff40>)
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 16, in __init__
+    super().__init__(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/entrypoints/llm.py", line 297, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 177, in from_engine_args
+    return cls(vllm_config=vllm_config,
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 114, in __init__
+    self.engine_core = EngineCoreClient.make_client(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 82, in make_client
+    return InprocClient(vllm_config, executor_class, log_stats)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 245, in __init__
+    self.engine_core = EngineCore(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 92, in __init__
+    self._initialize_kv_caches(vllm_config)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 190, in _initialize_kv_caches
+    self.model_executor.determine_available_memory())
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/executor/abstract.py", line 85, in determine_available_memory
+    return self.collective_rpc("determine_available_memory")
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/executor/executor_base.py", line 312, in collective_rpc
+    return self._run_workers(method, *args, **(kwargs or {}))
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/executor/ray_distributed_executor.py", line 505, in _run_workers
+    ray_worker_outputs = ray.get(ray_worker_outputs)
+ray.exceptions.RayTaskError(RuntimeError): ray::RayWorkerWrapper.execute_method() (pid=1765962, ip=10.13.171.181, actor_id=60661e499fe08dfc748c2d7401000000, repr=<vllm.executor.ray_utils.
+RayWorkerWrapper object at 0x14d0233d8610>)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 276, in execute_method
+    raise e
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 267, in execute_method
+    return run_method(self, method, args, kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/utils/__init__.py", line 3122, in run_method
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 263, in determine_available_memory
+    self.model_runner.profile_run()
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3397, in profile_run
+    output = self._dummy_sampler_run(last_hidden_states)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3227, in _dummy_sampler_run
+    raise e
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3217, in _dummy_sampler_run
+    sampler_output = self.sampler(logits=logits,
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 100, in forward
+    sampled, processed_logprobs = self.sample(logits, sampling_metadata)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 180, in sample
+    random_sampled, processed_logprobs = self.topk_topp_sampler(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 122, in forward_cuda
+    return flashinfer_sample(logits.contiguous(), k, p, generators), None
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 289, in flashinfer_sample
+    next_token_ids = flashinfer.sampling.top_k_top_p_sampling_from_logits(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1317, in top_k_top_p_sampling_from_logits
+    masked_logits = top_k_mask_logits(logits, top_k)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1697, in top_k_mask_logits
+    return get_sampling_module().top_k_mask_logits(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 54, in get_sampling_module
+    module = gen_sampling_module().build_and_load()
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/core.py", line 318, in build_and_load
+    self.build(verbose, need_lock=False)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/core.py", line 303, in build
+    self.write_ninja()
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/core.py", line 274, in write_ninja
+    content = generate_ninja_build_for_op(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/cpp_ext.py", line 216, in generate_ninja_build_for_op
+    cuda_home = get_cuda_path()
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/cpp_ext.py", line 61, in get_cuda_path
+    raise RuntimeError(
+RuntimeError: Could not find nvcc and default cuda_home='/usr/local/cuda' doesn't exist
+2026-05-04 22:59:20,654 [INFO]
+[2/3] run_id=03cffa44d9621649
+2026-05-04 22:59:20,654 [INFO] === run 03cffa44d9621649 ===
+2026-05-04 22:59:20,654 [INFO]   model=Qwen/Qwen2.5-1.5B-Instruct  task=gsm8k  strategy={'type': 'lora', 'payload': {'rank': 16, 'target_pattern': 'ATTN_QV'}}
+2026-05-04 22:59:20,654 [INFO]   sigma_input=0.005  mode=match_relative_frobenius  module_group=ATTN_QV
+(RandOptNcclLLM pid=1765961) Exception raised in creation task: The actor died because of an error raised in its creation task, ray::RandOptNcclLLM.__init__() (pid=1765961, ip=10.13.171.1
+81, actor_id=538ad19e5733e244a0913c6a01000000, repr=<engine.engine.RandOptNcclLLM object at 0x14cb76750160>)
+(RandOptNcclLLM pid=1765961)   File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 16, in __init__
+(RandOptNcclLLM pid=1765961)     super().__init__(*args, **kwargs)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/entrypoints/llm.py", line 297, in __init__
+(RandOptNcclLLM pid=1765961)     self.llm_engine = LLMEngine.from_engine_args(
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 177, in from_engine_args
+(RandOptNcclLLM pid=1765961)     return cls(vllm_config=vllm_config,
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 114, in __init__
+(RandOptNcclLLM pid=1765961)     self.engine_core = EngineCoreClient.make_client(
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 82, in make_client
+(RandOptNcclLLM pid=1765961)     return InprocClient(vllm_config, executor_class, log_stats)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 245, in __init__
+(RandOptNcclLLM pid=1765961)     self.engine_core = EngineCore(*args, **kwargs)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 92, in __init__
+(RandOptNcclLLM pid=1765961)     self._initialize_kv_caches(vllm_config)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 190, in _initialize_kv_caches
+(RandOptNcclLLM pid=1765961)     self.model_executor.determine_available_memory())
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/executor/abstract.py", line 85, in determine_available_memory
+(RandOptNcclLLM pid=1765961)     return self.collective_rpc("determine_available_memory")
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/executor/executor_base.py", line 312, in collective_rpc
+(RandOptNcclLLM pid=1765961)     return self._run_workers(method, *args, **(kwargs or {}))
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/executor/ray_distributed_executor.py", line 505, in _run_workers
+(RandOptNcclLLM pid=1765961)     ray_worker_outputs = ray.get(ray_worker_outputs)
+(RandOptNcclLLM pid=1765961) ray.exceptions.RayTaskError(RuntimeError): ray::RayWorkerWrapper.execute_method() (pid=1765954, ip=10.13.171.181, actor_id=463ffc8bd4e60cee3d164dd801000000, r
+epr=<vllm.executor.ray_utils.RayWorkerWrapper object at 0x1509e25a86a0>)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 276, in execute_method
+(RandOptNcclLLM pid=1765961)     raise e
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 267, in execute_method
+(RandOptNcclLLM pid=1765961)     return run_method(self, method, args, kwargs)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/utils/__init__.py", line 3122, in run_method
+(RandOptNcclLLM pid=1765961)     return func(*args, **kwargs)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(RandOptNcclLLM pid=1765961)     return func(*args, **kwargs)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 263, in determine_available_memory
+(RandOptNcclLLM pid=1765961)     self.model_runner.profile_run()
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3397, in profile_run
+(RandOptNcclLLM pid=1765961)     output = self._dummy_sampler_run(last_hidden_states)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(RandOptNcclLLM pid=1765961)     return func(*args, **kwargs)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3227, in _dummy_sampler_run
+(RandOptNcclLLM pid=1765961)     raise e
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3217, in _dummy_sampler_run
+(RandOptNcclLLM pid=1765961)     sampler_output = self.sampler(logits=logits,
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+(RandOptNcclLLM pid=1765961)     return self._call_impl(*args, **kwargs)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+(RandOptNcclLLM pid=1765961)     return forward_call(*args, **kwargs)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 100, in forward
+(RandOptNcclLLM pid=1765961)     sampled, processed_logprobs = self.sample(logits, sampling_metadata)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 180, in sample
+(RandOptNcclLLM pid=1765961)     random_sampled, processed_logprobs = self.topk_topp_sampler(
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+(RandOptNcclLLM pid=1765961)     return self._call_impl(*args, **kwargs)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+(RandOptNcclLLM pid=1765961)     return forward_call(*args, **kwargs)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 122, in forward_cuda
+(RandOptNcclLLM pid=1765961)     return flashinfer_sample(logits.contiguous(), k, p, generators), None
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 289, in flashinfer_sample
+(RandOptNcclLLM pid=1765961)     next_token_ids = flashinfer.sampling.top_k_top_p_sampling_from_logits(
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1317, in top_k_top_p_sampling_from_logits
+(RandOptNcclLLM pid=1765961)     masked_logits = top_k_mask_logits(logits, top_k)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1697, in top_k_mask_logits
+(RandOptNcclLLM pid=1765961)     return get_sampling_module().top_k_mask_logits(
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 54, in get_sampling_module
+(RandOptNcclLLM pid=1765961)     module = gen_sampling_module().build_and_load()
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/core.py", line 318, in build_and_load
+(RandOptNcclLLM pid=1765961)     self.build(verbose, need_lock=False)
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/core.py", line 303, in build
+(RandOptNcclLLM pid=1765961)     self.write_ninja()
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/core.py", line 274, in write_ninja
+(RandOptNcclLLM pid=1765961)     content = generate_ninja_build_for_op(
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/cpp_ext.py", line 216, in generate_ninja_build_for_op
+(RandOptNcclLLM pid=1765961)     cuda_home = get_cuda_path()
+(RandOptNcclLLM pid=1765961)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/cpp_ext.py", line 61, in get_cuda_path
+(RandOptNcclLLM pid=1765961)     raise RuntimeError(
+(RandOptNcclLLM pid=1765961) RuntimeError: Could not find nvcc and default cuda_home='/usr/local/cuda' doesn't exist
+(RandOptNcclLLM pid=1765961) INFO 05-04 22:59:20 [ray_distributed_executor.py:122] Shutting down Ray distributed executor. If you see error log from logging.cc regarding SIGTERM received,
+ please ignore because this is the expected termination process in Ray.
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275] Error executing method 'determine_available_memory'. This might cause deadlock in distributed execution.
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275] Traceback (most recent call last):
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 2
+67, in execute_method
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     return run_method(self, method, args, kwargs)
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/utils/__init__.py", line 3122,
+ in run_method
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     return func(*args, **kwargs)
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 1
+20, in decorate_context
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     return func(*args, **kwargs)
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line
+ 263, in determine_available_memory
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     self.model_runner.profile_run()
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py"
+, line 3397, in profile_run
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     output = self._dummy_sampler_run(last_hidden_states)
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 1
+20, in decorate_context
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     return func(*args, **kwargs)
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py"
+, line 3227, in _dummy_sampler_run
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     raise e
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py"
+, line 3217, in _dummy_sampler_run
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     sampler_output = self.sampler(logits=logits,
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1
+773, in _wrapped_call_impl
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     return self._call_impl(*args, **kwargs)
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1
+784, in _call_impl
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     return forward_call(*args, **kwargs)
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 10
+0, in forward
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     sampled, processed_logprobs = self.sample(logits, sampling_metadata)
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 18
+0, in sample
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     random_sampled, processed_logprobs = self.topk_topp_sampler(
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1
+773, in _wrapped_call_impl
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     return self._call_impl(*args, **kwargs)
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1
+784, in _call_impl
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     return forward_call(*args, **kwargs)
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sample
+r.py", line 122, in forward_cuda
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     return flashinfer_sample(logits.contiguous(), k, p, generators), None
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sample
+r.py", line 289, in flashinfer_sample
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     next_token_ids = flashinfer.sampling.top_k_top_p_sampling_from_logits(
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1317,
+ in top_k_top_p_sampling_from_logits
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     masked_logits = top_k_mask_logits(logits, top_k)
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1697,
+ in top_k_mask_logits
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     return get_sampling_module().top_k_mask_logits(
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 54, i
+n get_sampling_module
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     module = gen_sampling_module().build_and_load()
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/core.py", line 318,
+in build_and_load
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     self.build(verbose, need_lock=False)
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/core.py", line 303,
+in build
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     self.write_ninja()
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/core.py", line 274,
+in write_ninja
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     content = generate_ninja_build_for_op(
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/cpp_ext.py", line 21
+6, in generate_ninja_build_for_op
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     cuda_home = get_cuda_path()
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/jit/cpp_ext.py", line 61
+, in get_cuda_path
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275]     raise RuntimeError(
+(RayWorkerWrapper pid=1765962) ERROR 05-04 22:59:20 [worker_base.py:275] RuntimeError: Could not find nvcc and default cuda_home='/usr/local/cuda' doesn't exist
+2026-05-04 22:59:20,724 [INFO]   train=100  test=100
+2026-05-04 22:59:20,727 INFO worker.py:1850 -- Calling ray.init() again after it has already been called.
+Cluster resources: 4 GPUs available, 4 GPUs required
+Creating 4 placement groups (TP=1)...
+2026-05-04 23:01:20,743 [ERROR] run 03cffa44d9621649 FAILED: Timeout waiting for placement groups after 120s. Required: 4 GPUs, Available: 4 GPUs. Some GPUs may be in use or nodes may hav
+e failed to join.
+Traceback (most recent call last):
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 61, in launch_engines
+    ray.get([pg.ready() for pg in pgs], timeout=120)  # 2 minute timeout
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 22, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/client_mode_hook.py", line 104, in wrapper
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/worker.py", line 2961, in get
+    values, debugger_breakpoint = worker.get_objects(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/worker.py", line 998, in get_objects
+    ] = self.core_worker.get_objects(
+  File "python/ray/_raylet.pyx", line 3141, in ray._raylet.CoreWorker.get_objects
+  File "python/ray/includes/common.pxi", line 99, in ray._raylet.check_status
+ray.exceptions.GetTimeoutError: Get timed out: some object(s) not ready.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/experiments/runner.py", line 438, in main
+    _run_one(run, grid, writer, already, log)
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/experiments/runner.py", line 120, in _run_one
+    engines, pgs = launch_engines(
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 70, in launch_engines
+    raise RuntimeError(
+RuntimeError: Timeout waiting for placement groups after 120s. Required: 4 GPUs, Available: 4 GPUs. Some GPUs may be in use or nodes may have failed to join.
+2026-05-04 23:01:20,744 [INFO]
+[3/3] run_id=838c7af6f992cfcf
+2026-05-04 23:01:20,744 [INFO] === run 838c7af6f992cfcf ===
+2026-05-04 23:01:20,744 [INFO]   model=Qwen/Qwen2.5-1.5B-Instruct  task=gsm8k  strategy={'type': 'lora', 'payload': {'rank': 64, 'target_pattern': 'ATTN_QV'}}
+2026-05-04 23:01:20,744 [INFO]   sigma_input=0.005  mode=match_relative_frobenius  module_group=ATTN_QV
+2026-05-04 23:01:20,795 [INFO]   train=100  test=100
+2026-05-04 23:01:20,797 INFO worker.py:1850 -- Calling ray.init() again after it has already been called.
+Cluster resources: 4 GPUs available, 4 GPUs required
+Creating 4 placement groups (TP=1)...
+^Z
+[1]+  Stopped                 bash scripts/run_grid.sh experiments/configs/grp_existence_pilot.yaml
+(RandOpt) [muyang.li@c1103a-s5 randopt_lowrank]$ module load cuda/13.0
+(RandOpt) [muyang.li@c1103a-s5 randopt_lowrank]$ bash scripts/run_grid.sh experiments/configs/grp_existence_pilot.yaml
+2026-05-05 02:30:24,724 [INFO] experiment_id = grp_existence_pilot
+2026-05-05 02:30:24,758 [INFO] grid expanded to 3 runs
+2026-05-05 02:30:24,759 [INFO] resume: 0 runs have prior records
+2026-05-05 02:30:24,760 [INFO]
+[1/3] run_id=57abce190ae41dff
+/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of
+Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+INFO 05-05 02:30:56 [__init__.py:216] Automatically detected platform cuda.
+2026-05-05 02:30:59,034 [INFO] === run 57abce190ae41dff ===
+2026-05-05 02:30:59,034 [INFO]   model=Qwen/Qwen2.5-1.5B-Instruct  task=gsm8k  strategy={'type': 'full', 'payload': {}}
+2026-05-05 02:30:59,034 [INFO]   sigma_input=0.005  mode=match_relative_frobenius  module_group=_GLOBAL_
+2026-05-05 02:30:59,513 [INFO]   train=100  test=100
+2026-05-05 02:31:04,751 INFO worker.py:2003 -- Started a local Ray instance. View the dashboard at 127.0.0.1:8266
+/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/worker.py:2051: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator
+visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+Cluster resources: 4 GPUs available, 4 GPUs required
+Creating 4 placement groups (TP=1)...
+Placement groups ready in 0.3s
+Launching batch 1/1 (engines 0-3)...
+(pid=2548526) /blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be rem
+oved in v5 of Transformers. Use `HF_HOME` instead.
+(pid=2548526)   warnings.warn(
+(pid=2548532) INFO 05-05 02:31:16 [__init__.py:216] Automatically detected platform cuda.
+(RandOptNcclLLM pid=2548532) INFO 05-05 02:31:21 [utils.py:233] non-default args: {'dtype': 'bfloat16', 'distributed_executor_backend': 'ray', 'enable_prefix_caching': False, 'gpu_memory_
+utilization': 0.75, 'disable_log_stats': True, 'enforce_eager': True, 'worker_extension_cls': 'utils.worker_extn.WorkerExtension', 'model': 'Qwen/Qwen2.5-1.5B-Instruct'}
+(RandOptNcclLLM pid=2548532) WARNING 05-05 02:31:21 [model.py:371] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random sta
+te of the Python process that launched vLLM.
+(RandOptNcclLLM pid=2548526) `torch_dtype` is deprecated! Use `dtype` instead!
+(pid=2548529) /blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be rem
+oved in v5 of Transformers. Use `HF_HOME` instead. [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.r
+ay.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)
+(pid=2548529)   warnings.warn( [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548532) INFO 05-05 02:31:22 [model.py:547] Resolved architecture: Qwen2ForCausalLM
+(RandOptNcclLLM pid=2548532) INFO 05-05 02:31:22 [model.py:1510] Using max model len 32768
+(pid=2548529) INFO 05-05 02:31:16 [__init__.py:216] Automatically detected platform cuda. [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548532) INFO 05-05 02:31:22 [arg_utils.py:1215] Using ray runtime env: {}
+(RandOptNcclLLM pid=2548532) INFO 05-05 02:31:22 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(RandOptNcclLLM pid=2548532) INFO 05-05 02:31:22 [__init__.py:381] Cudagraph is disabled under eager mode
+(RandOptNcclLLM pid=2548532) INFO 05-05 02:31:23 [core.py:77] Initializing a V1 LLM engine (v0.11.0) with config: model='Qwen/Qwen2.5-1.5B-Instruct', speculative_config=None, tokenizer='Q
+wen/Qwen2.5-1.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, downl
+oad_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dt
+ype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False,
+reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=Qw
+en/Qwen2.5-1.5B-Instruct, enable_prefix_caching=False, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","cu
+stom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cud
+agraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_cap
+ture_size":0,"local_cache_dir":null}
+(RandOptNcclLLM pid=2548532) INFO 05-05 02:31:23 [ray_utils.py:295] Ray is already initialized. Skipping Ray initialization.
+(RandOptNcclLLM pid=2548532) INFO 05-05 02:31:23 [ray_utils.py:324] Using the existing placement group
+(RandOptNcclLLM pid=2548532) INFO 05-05 02:31:23 [ray_distributed_executor.py:171] use_ray_spmd_worker: True
+(RandOptNcclLLM pid=2548529) INFO 05-05 02:31:21 [utils.py:233] non-default args: {'dtype': 'bfloat16', 'distributed_executor_backend': 'ray', 'enable_prefix_caching': False, 'gpu_memory_
+utilization': 0.75, 'disable_log_stats': True, 'enforce_eager': True, 'worker_extension_cls': 'utils.worker_extn.WorkerExtension', 'model': 'Qwen/Qwen2.5-1.5B-Instruct'} [repeated 3x acro
+ss cluster]
+(RandOptNcclLLM pid=2548529) WARNING 05-05 02:31:21 [model.py:371] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random sta
+te of the Python process that launched vLLM. [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529) INFO 05-05 02:31:22 [model.py:547] Resolved architecture: Qwen2ForCausalLM [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529) INFO 05-05 02:31:22 [model.py:1510] Using max model len 32768 [repeated 3x across cluster]
+(pid=2548528) INFO 05-05 02:31:27 [__init__.py:216] Automatically detected platform cuda.
+(pid=2548537) INFO 05-05 02:31:27 [__init__.py:216] Automatically detected platform cuda.
+(RandOptNcclLLM pid=2548532) INFO 05-05 02:31:29 [ray_env.py:63] RAY_NON_CARRY_OVER_ENV_VARS from config: set()
+(RandOptNcclLLM pid=2548532) INFO 05-05 02:31:29 [ray_env.py:65] Copying the following environment variables to workers: ['HF_TOKEN', 'VLLM_USE_RAY_COMPILED_DAG', 'VLLM_USE_V1', 'VLLM_NO_
+USAGE_STATS', 'VLLM_USE_RAY_SPMD_WORKER', 'LD_LIBRARY_PATH', 'CUDA_HOME', 'VLLM_ENABLE_V1_MULTIPROCESSING']
+(RandOptNcclLLM pid=2548532) INFO 05-05 02:31:29 [ray_env.py:68] If certain env vars should NOT be copied, add them to /home/muyang.li/.config/vllm/ray_non_carry_over_env_vars.json file
+(RandOptNcclLLM pid=2548529) INFO 05-05 02:31:22 [arg_utils.py:1215] Using ray runtime env: {} [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529) INFO 05-05 02:31:22 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384. [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529) INFO 05-05 02:31:22 [__init__.py:381] Cudagraph is disabled under eager mode [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548526) INFO 05-05 02:31:23 [core.py:77] Initializing a V1 LLM engine (v0.11.0) with config: model='Qwen/Qwen2.5-1.5B-Instruct', speculative_config=None, tokenizer='Q
+wen/Qwen2.5-1.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, downl
+oad_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dt
+ype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False,
+reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=Qw
+en/Qwen2.5-1.5B-Instruct, enable_prefix_caching=False, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","cu
+stom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cud
+agraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_cap
+ture_size":0,"local_cache_dir":null} [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548526) INFO 05-05 02:31:23 [ray_utils.py:295] Ray is already initialized. Skipping Ray initialization. [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548526) INFO 05-05 02:31:23 [ray_utils.py:324] Using the existing placement group [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548526) INFO 05-05 02:31:23 [ray_distributed_executor.py:171] use_ray_spmd_worker: True [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548526) INFO 05-05 02:31:29 [ray_env.py:65] Copying the following environment variables to workers: ['VLLM_USE_RAY_SPMD_WORKER', 'CUDA_HOME', 'HF_TOKEN', 'VLLM_USE_V1
+', 'LD_LIBRARY_PATH', 'VLLM_USE_RAY_COMPILED_DAG', 'VLLM_NO_USAGE_STATS', 'VLLM_ENABLE_V1_MULTIPROCESSING']
+(RandOptNcclLLM pid=2548538) INFO 05-05 02:31:29 [ray_env.py:65] Copying the following environment variables to workers: ['VLLM_ENABLE_V1_MULTIPROCESSING', 'VLLM_NO_USAGE_STATS', 'VLLM_US
+E_RAY_COMPILED_DAG', 'VLLM_USE_RAY_SPMD_WORKER', 'CUDA_HOME', 'HF_TOKEN', 'LD_LIBRARY_PATH', 'VLLM_USE_V1']
+(RandOptNcclLLM pid=2548529) INFO 05-05 02:31:29 [ray_env.py:65] Copying the following environment variables to workers: ['LD_LIBRARY_PATH', 'VLLM_USE_RAY_SPMD_WORKER', 'VLLM_USE_V1', 'HF
+_TOKEN', 'CUDA_HOME', 'VLLM_NO_USAGE_STATS', 'VLLM_ENABLE_V1_MULTIPROCESSING', 'VLLM_USE_RAY_COMPILED_DAG']
+(RayWorkerWrapper pid=2548528) INFO 05-05 02:31:41 [worker_base.py:243] Injected <class 'utils.worker_extn.WorkerExtension'> into <class 'vllm.v1.worker.gpu_worker.Worker'> for extended c
+ollective_rpc calls ['_set_seed', '_should_perturb', 'apply_averaged_perturbations', 'apply_perturbation', 'broadcast_all_weights', 'cleanup_gpu_memory', 'clear_base_weights', 'dump_noise
+_for_seed', 'generate_with_logits_callback', 'get_logits_for_prompt', 'get_worker_ip', 'init_inter_engine_group', 'perturb_self_weights', 'print_model_weights_stats', 'reset_to_base_weigh
+ts', 'restore_self_weights', 'save_self_weights_to_disk', 'store_base_weights', 'update_weights_from_seeds']
+(pid=2548546) INFO 05-05 02:31:27 [__init__.py:216] Automatically detected platform cuda. [repeated 2x across cluster]
+(RandOptNcclLLM pid=2548529) INFO 05-05 02:31:29 [ray_env.py:63] RAY_NON_CARRY_OVER_ENV_VARS from config: set() [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529) INFO 05-05 02:31:29 [ray_env.py:68] If certain env vars should NOT be copied, add them to /home/muyang.li/.config/vllm/ray_non_carry_over_env_vars.json file [
+repeated 3x across cluster]
+(RayWorkerWrapper pid=2548528) [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+(RayWorkerWrapper pid=2548528) [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+(RayWorkerWrapper pid=2548528) INFO 05-05 02:31:42 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+(RayWorkerWrapper pid=2548528) INFO 05-05 02:31:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+(RayWorkerWrapper pid=2548528) INFO 05-05 02:31:43 [gpu_model_runner.py:2602] Starting to load model Qwen/Qwen2.5-1.5B-Instruct...
+(RayWorkerWrapper pid=2548528) INFO 05-05 02:31:43 [gpu_model_runner.py:2634] Loading model from scratch...
+(RayWorkerWrapper pid=2548528) INFO 05-05 02:31:43 [cuda.py:344] Using FlashInfer backend with HND KV cache layout on V1 engine by default for Blackwell (SM 10.0) GPUs.
+(RayWorkerWrapper pid=2548537) INFO 05-05 02:31:44 [weight_utils.py:392] Using model weights format ['*.safetensors']
+(RayWorkerWrapper pid=2548528) INFO 05-05 02:31:44 [weight_utils.py:450] No model.safetensors.index.json found in remote.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+(RandOptNcclLLM pid=2548529) `torch_dtype` is deprecated! Use `dtype` instead! [repeated 3x across cluster]
+(pid=2548546) /blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be rem
+oved in v5 of Transformers. Use `HF_HOME` instead. [repeated 4x across cluster]
+(pid=2548546)   warnings.warn( [repeated 4x across cluster]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [01:05<00:00, 65.28s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [01:05<00:00, 65.28s/it]
+(RayWorkerWrapper pid=2548528)
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s] [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548537)
+(RayWorkerWrapper pid=2548531)
+(RayWorkerWrapper pid=2548546)
+(RayWorkerWrapper pid=2548528) INFO 05-05 02:32:49 [default_loader.py:267] Loading weights took 65.35 seconds
+(RayWorkerWrapper pid=2548546) INFO 05-05 02:31:41 [worker_base.py:243] Injected <class 'utils.worker_extn.WorkerExtension'> into <class 'vllm.v1.worker.gpu_worker.Worker'> for extended c
+ollective_rpc calls ['_set_seed', '_should_perturb', 'apply_averaged_perturbations', 'apply_perturbation', 'broadcast_all_weights', 'cleanup_gpu_memory', 'clear_base_weights', 'dump_noise
+_for_seed', 'generate_with_logits_callback', 'get_logits_for_prompt', 'get_worker_ip', 'init_inter_engine_group', 'perturb_self_weights', 'print_model_weights_stats', 'reset_to_base_weigh
+ts', 'restore_self_weights', 'save_self_weights_to_disk', 'store_base_weights', 'update_weights_from_seeds'] [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0 [repeated 22x across cluster]
+(RayWorkerWrapper pid=2548546) INFO 05-05 02:31:42 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0 [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) INFO 05-05 02:31:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling. [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) INFO 05-05 02:31:43 [gpu_model_runner.py:2602] Starting to load model Qwen/Qwen2.5-1.5B-Instruct... [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) INFO 05-05 02:31:43 [gpu_model_runner.py:2634] Loading model from scratch... [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) INFO 05-05 02:31:43 [cuda.py:344] Using FlashInfer backend with HND KV cache layout on V1 engine by default for Blackwell (SM 10.0) GPUs. [repeated 3x acros
+s cluster]
+(RayWorkerWrapper pid=2548546) INFO 05-05 02:31:44 [weight_utils.py:392] Using model weights format ['*.safetensors'] [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) INFO 05-05 02:31:44 [weight_utils.py:450] No model.safetensors.index.json found in remote. [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548537) INFO 05-05 02:32:50 [gpu_model_runner.py:2653] Model loading took 2.8871 GiB and 66.213891 seconds
+(RandOptNcclLLM pid=2548526) Exception raised in creation task: The actor died because of an error raised in its creation task, ray::RandOptNcclLLM.__init__() (pid=2548526, ip=10.13.171.1
+81, actor_id=b1a93dd299ef8b6623a0e3bf01000000, repr=<engine.engine.RandOptNcclLLM object at 0x14a104a5c1c0>)
+(RandOptNcclLLM pid=2548526)   File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 16, in __init__
+(RandOptNcclLLM pid=2548526)     super().__init__(*args, **kwargs)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/entrypoints/llm.py", line 297, in __init__
+(RandOptNcclLLM pid=2548526)     self.llm_engine = LLMEngine.from_engine_args(
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 177, in from_engine_args
+(RandOptNcclLLM pid=2548526)     return cls(vllm_config=vllm_config,
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 114, in __init__
+(RandOptNcclLLM pid=2548526)     self.engine_core = EngineCoreClient.make_client(
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 82, in make_client
+(RandOptNcclLLM pid=2548526)     return InprocClient(vllm_config, executor_class, log_stats)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 245, in __init__
+(RandOptNcclLLM pid=2548526)     self.engine_core = EngineCore(*args, **kwargs)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 92, in __init__
+(RandOptNcclLLM pid=2548526)     self._initialize_kv_caches(vllm_config)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 190, in _initialize_kv_caches
+(RandOptNcclLLM pid=2548526)     self.model_executor.determine_available_memory())
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/executor/abstract.py", line 85, in determine_available_memory
+(RandOptNcclLLM pid=2548526)     return self.collective_rpc("determine_available_memory")
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/executor/executor_base.py", line 312, in collective_rpc
+(RandOptNcclLLM pid=2548526)     return self._run_workers(method, *args, **(kwargs or {}))
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/executor/ray_distributed_executor.py", line 505, in _run_workers
+(RandOptNcclLLM pid=2548526)     ray_worker_outputs = ray.get(ray_worker_outputs)
+(RandOptNcclLLM pid=2548526) ray.exceptions.RayTaskError: ray::RayWorkerWrapper.execute_method() (pid=2548546, ip=10.13.171.181, actor_id=345de778c914c6b08c11a21f01000000, repr=<vllm.exec
+utor.ray_utils.RayWorkerWrapper object at 0x147c84124790>)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 276, in execute_method
+(RandOptNcclLLM pid=2548526)     raise e
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 267, in execute_method
+(RandOptNcclLLM pid=2548526)     return run_method(self, method, args, kwargs)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/utils/__init__.py", line 3122, in run_method
+(RandOptNcclLLM pid=2548526)     return func(*args, **kwargs)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(RandOptNcclLLM pid=2548526)     return func(*args, **kwargs)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 263, in determine_available_memory
+(RandOptNcclLLM pid=2548526)     self.model_runner.profile_run()
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3397, in profile_run
+(RandOptNcclLLM pid=2548526)     output = self._dummy_sampler_run(last_hidden_states)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(RandOptNcclLLM pid=2548526)     return func(*args, **kwargs)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3227, in _dummy_sampler_run
+(RandOptNcclLLM pid=2548526)     raise e
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3217, in _dummy_sampler_run
+(RandOptNcclLLM pid=2548526)     sampler_output = self.sampler(logits=logits,
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+(RandOptNcclLLM pid=2548526)     return self._call_impl(*args, **kwargs)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+(RandOptNcclLLM pid=2548526)     return forward_call(*args, **kwargs)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 100, in forward
+(RandOptNcclLLM pid=2548526)     sampled, processed_logprobs = self.sample(logits, sampling_metadata)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 180, in sample
+(RandOptNcclLLM pid=2548526)     random_sampled, processed_logprobs = self.topk_topp_sampler(
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+(RandOptNcclLLM pid=2548526)     return self._call_impl(*args, **kwargs)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+(RandOptNcclLLM pid=2548526)     return forward_call(*args, **kwargs)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 122, in forward_cuda
+(RandOptNcclLLM pid=2548526)     return flashinfer_sample(logits.contiguous(), k, p, generators), None
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 289, in flashinfer_sample
+(RandOptNcclLLM pid=2548526)     next_token_ids = flashinfer.sampling.top_k_top_p_sampling_from_logits(
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1317, in top_k_top_p_sampling_from_logits
+(RandOptNcclLLM pid=2548526)     masked_logits = top_k_mask_logits(logits, top_k)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1697, in top_k_mask_logits
+(RandOptNcclLLM pid=2548526)     return get_sampling_module().top_k_mask_logits(
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 483, in top_k_mask_logits
+(RandOptNcclLLM pid=2548526)     module.top_k_mask_logits(
+(RandOptNcclLLM pid=2548526)   File "python/tvm_ffi/cython/function.pxi", line 929, in tvm_ffi.core.Function.__call__
+(RandOptNcclLLM pid=2548526)   File "<unknown>", line 0, in __tvm_ffi_top_k_mask_logits
+(RandOptNcclLLM pid=2548526)   File "<unknown>", line 0, in top_k_mask_logits(tvm::ffi::TensorView, tvm::ffi::TensorView, tvm::ffi::Optional<tvm::ffi::TensorView, void>, long, tvm::ffi::T
+ensorView)
+(RandOptNcclLLM pid=2548526)   File "/blue/sgchen/muyang.li/pip/user/lib/python3.10/site-packages/tvm_ffi/include/tvm/ffi/extra/cuda/device_guard.h", line 52, in tvm::ffi::CUDADeviceGuard
+::CUDADeviceGuard(int)
+(RandOptNcclLLM pid=2548526)     TVM_FFI_CHECK_CUDA_ERROR(cudaGetDevice(&original_device_index_));
+(RandOptNcclLLM pid=2548526) RuntimeError: CUDA Runtime Error: cudaErrorInsufficientDriver (35): CUDA driver version is insufficient for CUDA runtime version
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [01:04<00:00, 64.96s/it] [repeated 6x across cluster]
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275] Error executing method 'determine_available_memory'. This might cause deadlock in distributed execution.
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275] Traceback (most recent call last):
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 2
+67, in execute_method
+2026-05-05 02:33:52,317 [ERROR] run 57abce190ae41dff FAILED: The actor died because of an error raised in its creation task, ray::RandOptNcclLLM.__init__() (pid=2548538, ip=10.13.171.181,
+ actor_id=7eaca87f039e0d04f9150cb801000000, repr=<engine.engine.RandOptNcclLLM object at 0x150a54a44220>)
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 16, in __init__
+    super().__init__(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/entrypoints/llm.py", line 297, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 177, in from_engine_args
+    return cls(vllm_config=vllm_config,
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 114, in __init__
+    self.engine_core = EngineCoreClient.make_client(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 82, in make_client
+    return InprocClient(vllm_config, executor_class, log_stats)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 245, in __init__
+    self.engine_core = EngineCore(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 92, in __init__
+    self._initialize_kv_caches(vllm_config)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 190, in _initialize_kv_caches
+    self.model_executor.determine_available_memory())
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/executor/abstract.py", line 85, in determine_available_memory
+    return self.collective_rpc("determine_available_memory")
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/executor/executor_base.py", line 312, in collective_rpc
+    return self._run_workers(method, *args, **(kwargs or {}))
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/executor/ray_distributed_executor.py", line 505, in _run_workers
+    ray_worker_outputs = ray.get(ray_worker_outputs)
+ray.exceptions.RayTaskError: ray::RayWorkerWrapper.execute_method() (pid=2548537, ip=10.13.171.181, actor_id=107403b09b9f0f00af3ecc6c01000000, repr=<vllm.executor.ray_utils.RayWorkerWrapp
+er object at 0x1446b8b40790>)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 276, in execute_method
+    raise e
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 267, in execute_method
+    return run_method(self, method, args, kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/utils/__init__.py", line 3122, in run_method
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 263, in determine_available_memory
+    self.model_runner.profile_run()
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3397, in profile_run
+    output = self._dummy_sampler_run(last_hidden_states)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3227, in _dummy_sampler_run
+    raise e
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3217, in _dummy_sampler_run
+    sampler_output = self.sampler(logits=logits,
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 100, in forward
+    sampled, processed_logprobs = self.sample(logits, sampling_metadata)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 180, in sample
+    random_sampled, processed_logprobs = self.topk_topp_sampler(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 122, in forward_cuda
+    return flashinfer_sample(logits.contiguous(), k, p, generators), None
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 289, in flashinfer_sample
+    next_token_ids = flashinfer.sampling.top_k_top_p_sampling_from_logits(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1317, in top_k_top_p_sampling_from_logits
+    masked_logits = top_k_mask_logits(logits, top_k)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1697, in top_k_mask_logits
+    return get_sampling_module().top_k_mask_logits(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 483, in top_k_mask_logits
+    module.top_k_mask_logits(
+  File "python/tvm_ffi/cython/function.pxi", line 929, in tvm_ffi.core.Function.__call__
+  File "<unknown>", line 0, in __tvm_ffi_top_k_mask_logits
+  File "<unknown>", line 0, in top_k_mask_logits(tvm::ffi::TensorView, tvm::ffi::TensorView, tvm::ffi::Optional<tvm::ffi::TensorView, void>, long, tvm::ffi::TensorView)
+  File "/blue/sgchen/muyang.li/pip/user/lib/python3.10/site-packages/tvm_ffi/include/tvm/ffi/extra/cuda/device_guard.h", line 52, in tvm::ffi::CUDADeviceGuard::CUDADeviceGuard(int)
+    TVM_FFI_CHECK_CUDA_ERROR(cudaGetDevice(&original_device_index_));
+RuntimeError: CUDA Runtime Error: cudaErrorInsufficientDriver (35): CUDA driver version is insufficient for CUDA runtime version
+Traceback (most recent call last):
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/experiments/runner.py", line 438, in main
+    _run_one(run, grid, writer, already, log)
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/experiments/runner.py", line 120, in _run_one
+    engines, pgs = launch_engines(
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 122, in launch_engines
+    ray.get([e.collective_rpc.remote("store_base_weights", args=()) for e in batch_engines])
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 22, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/client_mode_hook.py", line 104, in wrapper
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/worker.py", line 2961, in get
+    values, debugger_breakpoint = worker.get_objects(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/worker.py", line 1028, in get_objects
+    raise value
+ray.exceptions.ActorDiedError: The actor died because of an error raised in its creation task, ray::RandOptNcclLLM.__init__() (pid=2548538, ip=10.13.171.181, actor_id=7eaca87f039e0d04f915
+0cb801000000, repr=<engine.engine.RandOptNcclLLM object at 0x150a54a44220>)
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 16, in __init__
+    super().__init__(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/entrypoints/llm.py", line 297, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 177, in from_engine_args
+    return cls(vllm_config=vllm_config,
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 114, in __init__
+    self.engine_core = EngineCoreClient.make_client(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 82, in make_client
+    return InprocClient(vllm_config, executor_class, log_stats)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 245, in __init__
+    self.engine_core = EngineCore(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 92, in __init__
+    self._initialize_kv_caches(vllm_config)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 190, in _initialize_kv_caches
+    self.model_executor.determine_available_memory())
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/executor/abstract.py", line 85, in determine_available_memory
+    return self.collective_rpc("determine_available_memory")
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/executor/executor_base.py", line 312, in collective_rpc
+    return self._run_workers(method, *args, **(kwargs or {}))
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/executor/ray_distributed_executor.py", line 505, in _run_workers
+    ray_worker_outputs = ray.get(ray_worker_outputs)
+ray.exceptions.RayTaskError: ray::RayWorkerWrapper.execute_method() (pid=2548537, ip=10.13.171.181, actor_id=107403b09b9f0f00af3ecc6c01000000, repr=<vllm.executor.ray_utils.RayWorkerWrapp
+er object at 0x1446b8b40790>)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 276, in execute_method
+    raise e
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 267, in execute_method
+    return run_method(self, method, args, kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/utils/__init__.py", line 3122, in run_method
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 263, in determine_available_memory
+    self.model_runner.profile_run()
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3397, in profile_run
+    output = self._dummy_sampler_run(last_hidden_states)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3227, in _dummy_sampler_run
+    raise e
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3217, in _dummy_sampler_run
+    sampler_output = self.sampler(logits=logits,
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 100, in forward
+    sampled, processed_logprobs = self.sample(logits, sampling_metadata)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 180, in sample
+    random_sampled, processed_logprobs = self.topk_topp_sampler(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 122, in forward_cuda
+    return flashinfer_sample(logits.contiguous(), k, p, generators), None
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 289, in flashinfer_sample
+    next_token_ids = flashinfer.sampling.top_k_top_p_sampling_from_logits(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1317, in top_k_top_p_sampling_from_logits
+    masked_logits = top_k_mask_logits(logits, top_k)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1697, in top_k_mask_logits
+    return get_sampling_module().top_k_mask_logits(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 483, in top_k_mask_logits
+    module.top_k_mask_logits(
+  File "python/tvm_ffi/cython/function.pxi", line 929, in tvm_ffi.core.Function.__call__
+  File "<unknown>", line 0, in __tvm_ffi_top_k_mask_logits
+  File "<unknown>", line 0, in top_k_mask_logits(tvm::ffi::TensorView, tvm::ffi::TensorView, tvm::ffi::Optional<tvm::ffi::TensorView, void>, long, tvm::ffi::TensorView)
+  File "/blue/sgchen/muyang.li/pip/user/lib/python3.10/site-packages/tvm_ffi/include/tvm/ffi/extra/cuda/device_guard.h", line 52, in tvm::ffi::CUDADeviceGuard::CUDADeviceGuard(int)
+    TVM_FFI_CHECK_CUDA_ERROR(cudaGetDevice(&original_device_index_));
+RuntimeError: CUDA Runtime Error: cudaErrorInsufficientDriver (35): CUDA driver version is insufficient for CUDA runtime version
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     return run_method(self, method, args, kwargs)
+2026-05-05 02:33:52,321 [INFO]
+[2/3] run_id=03cffa44d9621649
+2026-05-05 02:33:52,321 [INFO] === run 03cffa44d9621649 ===
+2026-05-05 02:33:52,321 [INFO]   model=Qwen/Qwen2.5-1.5B-Instruct  task=gsm8k  strategy={'type': 'lora', 'payload': {'rank': 16, 'target_pattern': 'ATTN_QV'}}
+2026-05-05 02:33:52,321 [INFO]   sigma_input=0.005  mode=match_relative_frobenius  module_group=ATTN_QV
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/utils/__init__.py", line 3122,
+ in run_method
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     return func(*args, **kwargs)
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 1
+20, in decorate_context
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     return func(*args, **kwargs)
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line
+ 263, in determine_available_memory
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     self.model_runner.profile_run()
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py"
+, line 3397, in profile_run
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     output = self._dummy_sampler_run(last_hidden_states)
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 1
+20, in decorate_context
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     return func(*args, **kwargs)
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py"
+, line 3227, in _dummy_sampler_run
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     raise e
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py"
+, line 3217, in _dummy_sampler_run
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     sampler_output = self.sampler(logits=logits,
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1
+773, in _wrapped_call_impl
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     return self._call_impl(*args, **kwargs)
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1
+784, in _call_impl
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     return forward_call(*args, **kwargs)
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 10
+0, in forward
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     sampled, processed_logprobs = self.sample(logits, sampling_metadata)
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 18
+0, in sample
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     random_sampled, processed_logprobs = self.topk_topp_sampler(
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1
+773, in _wrapped_call_impl
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     return self._call_impl(*args, **kwargs)
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1
+784, in _call_impl
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     return forward_call(*args, **kwargs)
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sample
+r.py", line 122, in forward_cuda
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     return flashinfer_sample(logits.contiguous(), k, p, generators), None
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sample
+r.py", line 289, in flashinfer_sample
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     next_token_ids = flashinfer.sampling.top_k_top_p_sampling_from_logits(
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1317,
+ in top_k_top_p_sampling_from_logits
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     masked_logits = top_k_mask_logits(logits, top_k)
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1697,
+ in top_k_mask_logits
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     return get_sampling_module().top_k_mask_logits(
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 483,
+in top_k_mask_logits
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     module.top_k_mask_logits(
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "python/tvm_ffi/cython/function.pxi", line 929, in tvm_ffi.core.Function.__call__
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "<unknown>", line 0, in __tvm_ffi_top_k_mask_logits
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "<unknown>", line 0, in top_k_mask_logits(tvm::ffi::TensorView, tvm::ffi::TensorView, tvm::ffi::Optional<tv
+m::ffi::TensorView, void>, long, tvm::ffi::TensorView)
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/pip/user/lib/python3.10/site-packages/tvm_ffi/include/tvm/ffi/extra/cuda/device_gua
+rd.h", line 52, in tvm::ffi::CUDADeviceGuard::CUDADeviceGuard(int)
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275]     TVM_FFI_CHECK_CUDA_ERROR(cudaGetDevice(&original_device_index_));
+(RayWorkerWrapper pid=2548528) ERROR 05-05 02:33:52 [worker_base.py:275] RuntimeError: CUDA Runtime Error: cudaErrorInsufficientDriver (35): CUDA driver version is insufficient for CUDA r
+untime version
+(RayWorkerWrapper pid=2548546) INFO 05-05 02:32:49 [default_loader.py:267] Loading weights took 65.00 seconds [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) INFO 05-05 02:32:50 [gpu_model_runner.py:2653] Model loading took 2.8871 GiB and 66.210959 seconds [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548528) The original cause of the RayTaskError (<class 'RuntimeError'>) isn't serializable: Type metadata is not set for type `ffi.Error`, so ToJSONGraph is not sup
+ported for this type. Overwriting the cause to a RayError.
+2026-05-05 02:33:52,387 [INFO]   train=100  test=100
+2026-05-05 02:33:52,390 INFO worker.py:1850 -- Calling ray.init() again after it has already been called.
+Cluster resources: 4 GPUs available, 4 GPUs required
+Creating 4 placement groups (TP=1)...
+(RandOptNcclLLM pid=2548526) INFO 05-05 02:33:52 [ray_distributed_executor.py:122] Shutting down Ray distributed executor. If you see error log from logging.cc regarding SIGTERM received,
+ please ignore because this is the expected termination process in Ray.
+2026-05-05 02:35:52,402 [ERROR] run 03cffa44d9621649 FAILED: Timeout waiting for placement groups after 120s. Required: 4 GPUs, Available: 4 GPUs. Some GPUs may be in use or nodes may hav
+e failed to join.
+Traceback (most recent call last):
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 61, in launch_engines
+    ray.get([pg.ready() for pg in pgs], timeout=120)  # 2 minute timeout
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 22, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/client_mode_hook.py", line 104, in wrapper
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/worker.py", line 2961, in get
+    values, debugger_breakpoint = worker.get_objects(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/worker.py", line 998, in get_objects
+    ] = self.core_worker.get_objects(
+  File "python/ray/_raylet.pyx", line 3141, in ray._raylet.CoreWorker.get_objects
+  File "python/ray/includes/common.pxi", line 99, in ray._raylet.check_status
+ray.exceptions.GetTimeoutError: Get timed out: some object(s) not ready.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/experiments/runner.py", line 438, in main
+    _run_one(run, grid, writer, already, log)
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/experiments/runner.py", line 120, in _run_one
+    engines, pgs = launch_engines(
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 70, in launch_engines
+    raise RuntimeError(
+RuntimeError: Timeout waiting for placement groups after 120s. Required: 4 GPUs, Available: 4 GPUs. Some GPUs may be in use or nodes may have failed to join.
+2026-05-05 02:35:52,403 [INFO]
+[3/3] run_id=838c7af6f992cfcf
+2026-05-05 02:35:52,403 [INFO] === run 838c7af6f992cfcf ===
+2026-05-05 02:35:52,403 [INFO]   model=Qwen/Qwen2.5-1.5B-Instruct  task=gsm8k  strategy={'type': 'lora', 'payload': {'rank': 64, 'target_pattern': 'ATTN_QV'}}
+2026-05-05 02:35:52,403 [INFO]   sigma_input=0.005  mode=match_relative_frobenius  module_group=ATTN_QV
+2026-05-05 02:35:52,455 [INFO]   train=100  test=100
+2026-05-05 02:35:52,456 INFO worker.py:1850 -- Calling ray.init() again after it has already been called.
+Cluster resources: 4 GPUs available, 4 GPUs required
+Creating 4 placement groups (TP=1)...
+2026-05-05 02:37:52,470 [ERROR] run 838c7af6f992cfcf FAILED: Timeout waiting for placement groups after 120s. Required: 4 GPUs, Available: 4 GPUs. Some GPUs may be in use or nodes may hav
+e failed to join.
+Traceback (most recent call last):
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 61, in launch_engines
+    ray.get([pg.ready() for pg in pgs], timeout=120)  # 2 minute timeout
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 22, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/client_mode_hook.py", line 104, in wrapper
+    return func(*args, **kwargs)
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/worker.py", line 2961, in get
+    values, debugger_breakpoint = worker.get_objects(
+  File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/ray/_private/worker.py", line 998, in get_objects
+    ] = self.core_worker.get_objects(
+  File "python/ray/_raylet.pyx", line 3141, in ray._raylet.CoreWorker.get_objects
+  File "python/ray/includes/common.pxi", line 99, in ray._raylet.check_status
+ray.exceptions.GetTimeoutError: Get timed out: some object(s) not ready.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/experiments/runner.py", line 438, in main
+    _run_one(run, grid, writer, already, log)
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/experiments/runner.py", line 120, in _run_one
+    engines, pgs = launch_engines(
+  File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 70, in launch_engines
+    raise RuntimeError(
+RuntimeError: Timeout waiting for placement groups after 120s. Required: 4 GPUs, Available: 4 GPUs. Some GPUs may be in use or nodes may have failed to join.
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275] Error executing method 'determine_available_memory'. This might cause deadlock in distributed execution. [repeated
+ 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275] Traceback (most recent call last): [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 2
+67, in execute_method [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     return run_method(self, method, args, kwargs) [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/utils/__init__.py", line 3122,
+ in run_method [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     return func(*args, **kwargs) [repeated 9x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 1
+20, in decorate_context [repeated 6x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line
+ 263, in determine_available_memory [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     self.model_runner.profile_run() [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py"
+, line 3397, in profile_run [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     output = self._dummy_sampler_run(last_hidden_states) [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py"
+, line 3217, in _dummy_sampler_run [repeated 6x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     raise e [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     sampler_output = self.sampler(logits=logits, [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1
+773, in _wrapped_call_impl [repeated 6x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     return self._call_impl(*args, **kwargs) [repeated 6x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1
+784, in _call_impl [repeated 6x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     return forward_call(*args, **kwargs) [repeated 6x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 10
+0, in forward [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     sampled, processed_logprobs = self.sample(logits, sampling_metadata) [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 18
+0, in sample [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     random_sampled, processed_logprobs = self.topk_topp_sampler( [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sample
+r.py", line 122, in forward_cuda [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     return flashinfer_sample(logits.contiguous(), k, p, generators), None [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sample
+r.py", line 289, in flashinfer_sample [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     next_token_ids = flashinfer.sampling.top_k_top_p_sampling_from_logits( [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1317,
+ in top_k_top_p_sampling_from_logits [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     masked_logits = top_k_mask_logits(logits, top_k) [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 483,
+in top_k_mask_logits [repeated 6x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     return get_sampling_module().top_k_mask_logits( [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     module.top_k_mask_logits( [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "python/tvm_ffi/cython/function.pxi", line 929, in tvm_ffi.core.Function.__call__ [repeated 3x across clust
+er]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "<unknown>", line 0, in __tvm_ffi_top_k_mask_logits [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "<unknown>", line 0, in top_k_mask_logits(tvm::ffi::TensorView, tvm::ffi::TensorView, tvm::ffi::Optional<tv
+m::ffi::TensorView, void>, long, tvm::ffi::TensorView) [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]   File "/blue/sgchen/muyang.li/pip/user/lib/python3.10/site-packages/tvm_ffi/include/tvm/ffi/extra/cuda/device_gua
+rd.h", line 52, in tvm::ffi::CUDADeviceGuard::CUDADeviceGuard(int) [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275]     TVM_FFI_CHECK_CUDA_ERROR(cudaGetDevice(&original_device_index_)); [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) ERROR 05-05 02:33:52 [worker_base.py:275] RuntimeError: CUDA Runtime Error: cudaErrorInsufficientDriver (35): CUDA driver version is insufficient for CUDA r
+untime version [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529) INFO 05-05 02:33:52 [ray_distributed_executor.py:122] Shutting down Ray distributed executor. If you see error log from logging.cc regarding SIGTERM received,
+ please ignore because this is the expected termination process in Ray. [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529) Exception raised in creation task: The actor died because of an error raised in its creation task, ray::RandOptNcclLLM.__init__() (pid=2548529, ip=10.13.171.1
+81, actor_id=fa8c7dc9a0a9f0062d7fe82c01000000, repr=<engine.engine.RandOptNcclLLM object at 0x146148df8190>) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/orange/sgchen/muyang.li/workspace/randopt_lowrank/engine/engine.py", line 16, in __init__ [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)     super().__init__(*args, **kwargs) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 92, in __init__ [repeated 12x across cluster]
+(RandOptNcclLLM pid=2548529)     self.llm_engine = LLMEngine.from_engine_args( [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 177, in from_engine_args [repeated 3x acros
+s cluster]
+(RandOptNcclLLM pid=2548529)     return cls(vllm_config=vllm_config, [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)     self.engine_core = EngineCoreClient.make_client( [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 82, in make_client [repeated 3x across clu
+ster]
+(RandOptNcclLLM pid=2548529)     return InprocClient(vllm_config, executor_class, log_stats) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)     self.engine_core = EngineCore(*args, **kwargs) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)     self._initialize_kv_caches(vllm_config) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 190, in _initialize_kv_caches [repeated 3x across
+ cluster]
+(RandOptNcclLLM pid=2548529)     self.model_executor.determine_available_memory()) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 263, in determine_available_memory [repeate
+d 6x across cluster]
+(RandOptNcclLLM pid=2548529)     return self.collective_rpc("determine_available_memory") [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/executor/executor_base.py", line 312, in collective_rpc [repeated 3x acros
+s cluster]
+(RandOptNcclLLM pid=2548529)     return self._run_workers(method, *args, **(kwargs or {})) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/executor/ray_distributed_executor.py", line 505, in _run_workers [repeated
+ 3x across cluster]
+(RandOptNcclLLM pid=2548529)     ray_worker_outputs = ray.get(ray_worker_outputs) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529) ray.exceptions.RayTaskError: ray::RayWorkerWrapper.execute_method() (pid=2548528, ip=10.13.171.181, actor_id=e744dab190a2bb0c230db5af01000000, repr=<vllm.exec
+utor.ray_utils.RayWorkerWrapper object at 0x1512c57a8760>) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 267, in execute_method [repeated 6x across cl
+uster]
+(RandOptNcclLLM pid=2548529)     raise e [repeated 6x across cluster]
+(RandOptNcclLLM pid=2548529)     return run_method(self, method, args, kwargs) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/utils/__init__.py", line 3122, in run_method [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)     return func(*args, **kwargs) [repeated 9x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context [repeated 6x across
+cluster]
+(RandOptNcclLLM pid=2548529)     self.model_runner.profile_run() [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3397, in profile_run [repeated 3x acr
+oss cluster]
+(RandOptNcclLLM pid=2548529)     output = self._dummy_sampler_run(last_hidden_states) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 3217, in _dummy_sampler_run [repeated
+ 6x across cluster]
+(RandOptNcclLLM pid=2548529)     sampler_output = self.sampler(logits=logits, [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl [repeated 6x acro
+ss cluster]
+(RandOptNcclLLM pid=2548529)     return self._call_impl(*args, **kwargs) [repeated 6x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl [repeated 6x across clust
+er]
+(RandOptNcclLLM pid=2548529)     return forward_call(*args, **kwargs) [repeated 6x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 100, in forward [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)     sampled, processed_logprobs = self.sample(logits, sampling_metadata) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 180, in sample [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)     random_sampled, processed_logprobs = self.topk_topp_sampler( [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 122, in forward_cuda [repeated 3
+x across cluster]
+(RandOptNcclLLM pid=2548529)     return flashinfer_sample(logits.contiguous(), k, p, generators), None [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 289, in flashinfer_sample [repea
+ted 3x across cluster]
+(RandOptNcclLLM pid=2548529)     next_token_ids = flashinfer.sampling.top_k_top_p_sampling_from_logits( [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 1317, in top_k_top_p_sampling_from_logits [repeat
+ed 3x across cluster]
+(RandOptNcclLLM pid=2548529)     masked_logits = top_k_mask_logits(logits, top_k) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/flashinfer/sampling.py", line 483, in top_k_mask_logits [repeated 6x across clu
+ster]
+(RandOptNcclLLM pid=2548529)     return get_sampling_module().top_k_mask_logits( [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)     module.top_k_mask_logits( [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "python/tvm_ffi/cython/function.pxi", line 929, in tvm_ffi.core.Function.__call__ [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "<unknown>", line 0, in __tvm_ffi_top_k_mask_logits [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "<unknown>", line 0, in top_k_mask_logits(tvm::ffi::TensorView, tvm::ffi::TensorView, tvm::ffi::Optional<tvm::ffi::TensorView, void>, long, tvm::ffi::T
+ensorView) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)   File "/blue/sgchen/muyang.li/pip/user/lib/python3.10/site-packages/tvm_ffi/include/tvm/ffi/extra/cuda/device_guard.h", line 52, in tvm::ffi::CUDADeviceGuard
+::CUDADeviceGuard(int) [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529)     TVM_FFI_CHECK_CUDA_ERROR(cudaGetDevice(&original_device_index_)); [repeated 3x across cluster]
+(RandOptNcclLLM pid=2548529) RuntimeError: CUDA Runtime Error: cudaErrorInsufficientDriver (35): CUDA driver version is insufficient for CUDA runtime version [repeated 3x across cluster]
+(RayWorkerWrapper pid=2548546) The original cause of the RayTaskError (<class 'RuntimeError'>) isn't serializable: Type metadata is not set for type `ffi.Error`, so ToJSONGraph is not sup
+ported for this type. Overwriting the cause to a RayError. [repeated 3x across cluster]
+(RandOpt) [muyang.li@c1103a-s5 randopt_lowrank]$  python -c "import triton; print(triton.__file__)"
+/blue/sgchen/muyang.li/conda/envs/RandOpt/lib/python3.10/site-packages/triton/__init__.py
+(RandOpt) [muyang.li@c1103a-s5 randopt_lowrank]$ tmux capture-pane -S -100000 -p > output.out
+

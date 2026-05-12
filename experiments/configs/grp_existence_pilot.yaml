@@ -1,0 +1,41 @@
+# Pilot version of grp_existence: smallest sensible grid to verify the
+# pipeline end-to-end before launching the full 1000+ run grid.
+#
+# Grid cardinality:
+#   1 model × 1 task × ((1 full × 1 mg) + (2 lora × 1 mg)) × 1 sigma × 1 seed
+# = 1 × 1 × 3 × 1 × 1 = 3 runs, each with population_size=50
+# Total perturbations evaluated: 150.
+
+experiment_id: grp_existence_pilot
+output_dir: results/grp_existence_pilot
+parquet_path: results/grp_existence_pilot/records.parquet
+resume: true
+
+grid:
+  model:
+    - "Qwen/Qwen2.5-1.5B-Instruct"
+
+  task:
+    - {name: gsm8k, n_train: 100, n_test: 100}
+
+  strategy:
+    - {type: full}
+    - {type: lora, rank: 16}
+    - {type: lora, rank: 64}
+
+  module_group:
+    - ATTN_QV
+
+  sigma_target: [0.005]
+
+  seed_offset: [0]
+
+per_run:
+  population_size: 50
+  sigma_mode: match_relative_frobenius
+  top_k_ratios: [0.05, 0.1]
+  precision: bfloat16
+
+engines:
+  num_engines: 4
+  tp: 1

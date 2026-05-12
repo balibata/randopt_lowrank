@@ -1,0 +1,5 @@
+{
+    "base_model_path": "Qwen/Qwen2.5-1.5B-Instruct",
+    "best_sigma": 0.0001,
+    "top_k_models": []
+}

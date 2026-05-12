@@ -1,0 +1,43 @@
+# Q3 Specialization: do different tasks favor different module groups
+# and ranks? Adds layer-range targeting.
+
+experiment_id: grp_specialization_v1
+output_dir: results/grp_specialization
+parquet_path: results/grp_specialization/records.parquet
+resume: true
+
+grid:
+  model:
+    - "Qwen/Qwen2.5-3B-Instruct"
+
+  task:
+    - {name: gsm8k,      n_train: 200, n_test: 500}
+    - {name: countdown,  n_train: 200, n_test: 500}
+    - {name: mbpp,       n_train: 200, n_test: 500}
+    - {name: rocstories, n_train: 200, n_test: 500}
+
+  strategy:
+    - {type: lora, rank: 64}
+
+  # Layer-range presets require '@' syntax; total_layers is detected at run.
+  module_group:
+    - ATTN_QV
+    - MLP_ALL
+    - ATTN_AND_MLP
+    - "FIRST_25PCT@ATTN_AND_MLP"
+    - "MIDDLE_50PCT@ATTN_AND_MLP"
+    - "LAST_25PCT@ATTN_AND_MLP"
+
+  sigma_target: [0.005]
+
+  seed_offset: [0, 1, 2]
+
+per_run:
+  population_size: 500
+  sigma_mode: match_relative_frobenius
+  top_k_ratios: [0.01, 0.05, 0.1]
+  precision: bfloat16
+
+engines:
+  num_engines: 4
+  tp: 1

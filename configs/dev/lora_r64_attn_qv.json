@@ -1,0 +1,7 @@
+{
+  "type": "lora",
+  "payload": {
+    "rank": 64,
+    "target_pattern": "ATTN_QV"
+  }
+}

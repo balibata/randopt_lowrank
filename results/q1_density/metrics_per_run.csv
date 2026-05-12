@@ -1,0 +1,4 @@
+n_perturb,n_samples,mean_acc,best_acc,oracle_acc,majority_vote_correctness_avg,run_id,model,task,strategy_type,module_group,sigma_input,sigma_resolved,strategy_payload
+50,100,0.7295999999999999,0.77,0.87,0.73,03cffa44d9621649,Qwen/Qwen2.5-1.5B-Instruct,gsm8k,lora,ATTN_QV,0.005,3.6049775630718114e-05,"{""rank"": 16, ""target_pattern"": ""ATTN_QV""}"
+50,100,0.7177999999999999,0.78,0.97,0.72,57abce190ae41dff,Qwen/Qwen2.5-1.5B-Instruct,gsm8k,full,_GLOBAL_,0.005,0.0005442332645243585,{}
+50,100,0.7285999999999998,0.76,0.86,0.73,838c7af6f992cfcf,Qwen/Qwen2.5-1.5B-Instruct,gsm8k,lora,ATTN_QV,0.005,1.8024887815358894e-05,"{""rank"": 64, ""target_pattern"": ""ATTN_QV""}"

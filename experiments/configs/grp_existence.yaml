@@ -1,0 +1,54 @@
+# Q1 Existence: do low-rank random perturbations produce a thicket?
+#
+# Grid cardinality (default):
+#   2 models × 4 tasks × ((1 full × 1 mg) + (4 lora × 3 mg)) × 4 sigmas × 3 seeds
+# = 2 × 4 × (1 + 12) × 4 × 3 = 1248 runs   <-- LARGE
+# Reduce by trimming axes (sigmas first, then seeds) for pilot.
+
+experiment_id: grp_existence_v1
+output_dir: results/grp_existence
+parquet_path: results/grp_existence/records.parquet
+resume: true
+
+grid:
+  model:
+    - "Qwen/Qwen2.5-1.5B-Instruct"
+    - "Qwen/Qwen2.5-3B-Instruct"
+
+  task:
+    - {name: gsm8k,      n_train: 200, n_test: 500}
+    - {name: countdown,  n_train: 200, n_test: 500}
+    - {name: mbpp,       n_train: 200, n_test: 500}
+    - {name: rocstories, n_train: 200, n_test: 500}
+
+  strategy:
+    - {type: full}                          # baseline anchor
+    - {type: lora, rank: 4}
+    - {type: lora, rank: 16}
+    - {type: lora, rank: 64}
+    - {type: lora, rank: 256}
+
+  module_group:
+    - ATTN_QV
+    - MLP_ALL
+    - ATTN_AND_MLP
+
+  # In match_relative_frobenius mode, sigma_target is the per-layer ratio
+  # ‖ΔW_l‖_F / ‖W_l‖_F. 0.005 = 0.5% relative perturbation.
+  sigma_target: [0.001, 0.005, 0.01, 0.02]
+
+  seed_offset: [0, 1, 2]
+
+per_run:
+  population_size: 500
+  sigma_mode: match_relative_frobenius
+  top_k_ratios: [0.01, 0.05, 0.1]
+  precision: bfloat16
+  max_tokens_override: null
+
+engines:
+  num_engines: 4
+  tp: 1
+
+per_run_seed_base: 1000
+seed_step: 100000
